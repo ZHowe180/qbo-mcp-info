@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QBO MCP — DDP Internal Tool</title>
+  <meta name="description" content="QuickBooks Online integration for Digital Design Productions internal use only." />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 720px; margin: 4rem auto; padding: 0 1.5rem; line-height: 1.55; color: #222; }
+    h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.15rem; margin-top: 2rem; }
+    p, li { font-size: 0.95rem; }
+    a { color: #0066cc; }
+    .meta { color: #666; font-size: 0.85rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <h1>QBO MCP — Internal Tool</h1>
+  <p>This page exists to satisfy Intuit's Production app metadata requirements for an
+  internal QuickBooks Online integration owned and operated by
+  <strong>Digital Design Productions ("DDP")</strong>.</p>
+
+  <h2>Purpose</h2>
+  <p>The QBO MCP integration is a private, single-tenant tool that connects DDP's own
+  QuickBooks Online company file to local AI assistants. It is not distributed,
+  not sold, and has no end users beyond DDP's owners.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>OAuth 2.0 connection to a single QBO company (DDP's own).</li>
+    <li>Read and write access to accounting data, used by DDP's owners only.</li>
+    <li>Tokens stored locally on DDP-owned hardware (chmod 600).</li>
+    <li>No third-party data sharing beyond Anthropic's published privacy policy.</li>
+  </ul>
+
+  <h2>Documentation</h2>
+  <ul>
+    <li><a href="https://gist.github.com/ZHowe180/14bd910219824b6bbd183669ad95688e">End-User License Agreement</a></li>
+    <li><a href="https://gist.github.com/ZHowe180/e8f6ec8c75ca0ec6a0976001a5d562b6">Privacy Policy</a></li>
+    <li><a href="connect.html">Connect / Reconnect</a></li>
+    <li><a href="disconnect.html">Disconnect</a></li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>contact@digitaldesignproductions.com</p>
+
+  <p class="meta">Owner: Digital Design Productions. This integration is for DDP's internal use only and is not licensed to third parties.</p>
+</body>
+</html>
