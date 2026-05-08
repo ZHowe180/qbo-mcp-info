@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QBO OAuth Callback — DDP Internal Tool</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1.5rem; line-height: 1.55; color: #222; }
+    h1 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .label { color: #666; font-size: 0.85rem; margin-top: 1.25rem; margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .value { font-family: ui-monospace, SFMono-Regular, monospace; background: #f4f4f6; padding: 0.85rem 1rem; border-radius: 6px; word-break: break-all; font-size: 0.9rem; border: 1px solid #e3e3e7; cursor: pointer; user-select: all; transition: background 120ms; }
+    .value:hover { background: #ebebef; }
+    .copy-hint { color: #999; font-size: 0.75rem; margin-top: 0.25rem; }
+    .err { color: #b00020; }
+    .ok { color: #1a7f37; font-weight: 600; }
+    .meta { color: #666; font-size: 0.85rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <h1 id="title">QuickBooks OAuth Callback</h1>
+  <p id="status">Reading callback parameters…</p>
+
+  <div id="results" style="display:none">
+    <p class="ok">✓ Authorization successful. Copy each value into your terminal prompt:</p>
+
+    <div class="label">Authorization Code (code)</div>
+    <div class="value" id="code-value" onclick="navigator.clipboard.writeText(this.textContent); this.nextElementSibling.textContent='Copied!'; setTimeout(()=>this.nextElementSibling.textContent='Click to copy', 1500)"></div>
+    <div class="copy-hint">Click to copy</div>
+
+    <div class="label">Realm ID (realmId)</div>
+    <div class="value" id="realmId-value" onclick="navigator.clipboard.writeText(this.textContent); this.nextElementSibling.textContent='Copied!'; setTimeout(()=>this.nextElementSibling.textContent='Click to copy', 1500)"></div>
+    <div class="copy-hint">Click to copy</div>
+
+    <div class="label">State (for verification)</div>
+    <div class="value" id="state-value"></div>
+
+    <p class="meta">After pasting both values into the terminal, this tab can be closed. The authorization code is single-use and expires in ~10 minutes.</p>
+  </div>
+
+  <div id="error" style="display:none" class="err"></div>
+
+  <p class="meta">DDP Internal Tool — Single-tenant QBO integration. <a href="./">Overview</a></p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const realmId = params.get('realmId');
+    const state = params.get('state');
+    const oauthError = params.get('error');
+
+    if (oauthError) {
+      document.getElementById('status').style.display = 'none';
+      document.getElementById('error').style.display = 'block';
+      document.getElementById('error').textContent = 'OAuth error: ' + oauthError + (params.get('error_description') ? ' — ' + params.get('error_description') : '');
+    } else if (code && realmId) {
+      document.getElementById('status').style.display = 'none';
+      document.getElementById('results').style.display = 'block';
+      document.getElementById('code-value').textContent = code;
+      document.getElementById('realmId-value').textContent = realmId;
+      document.getElementById('state-value').textContent = state || '(none)';
+    } else {
+      document.getElementById('status').style.display = 'none';
+      document.getElementById('error').style.display = 'block';
+      document.getElementById('error').textContent = 'No callback parameters found. This page expects ?code=...&realmId=... in the URL. If you reached this page directly, you should start the OAuth flow from the npm run auth:manual command.';
+    }
+  </script>
+</body>
+</html>
